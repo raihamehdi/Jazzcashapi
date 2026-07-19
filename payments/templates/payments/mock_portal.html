@@ -1,0 +1,28 @@
+<!-- templates/payments/mock_portal.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>JazzCash Local Simulation Sandbox</title>
+    <style>
+        body { font-family: sans-serif; background: #f4f4f4; text-align: center; padding: 50px; }
+        .card { background: white; max-width: 500px; margin: 0 auto; padding: 30px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .btn { background: #d32f2f; color: white; border: none; padding: 12px 24px; font-size: 16px; cursor: pointer; border-radius: 4px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2 style="color: #d32f2f;">JazzCash Local Sandbox</h2>
+        <p><strong>Merchant ID:</strong> {{ incoming_data.pp_MerchantID }}</p>
+        <p><strong>Amount to Pay:</strong> RS. 100.00</p>
+        <hr>
+        <p>This screen simulates the JazzCash secure landing page safely offline!</p>
+        
+        <form method="post" action="{{ incoming_data.pp_ReturnURL }}">
+            <input type="hidden" name="pp_ResponseCode" value="000">
+            <input type="hidden" name="pp_ResponseMessage" value="Simulated Local Payment Completed Successfully!">
+            <input type="hidden" name="pp_TxnRefNo" value="{{ incoming_data.pp_TxnRefNo }}">
+            <button type="submit" class="btn">Simulate Successful Payment</button>
+        </form>
+    </div>
+</body>
+</html>

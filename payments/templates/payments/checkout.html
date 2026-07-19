@@ -1,0 +1,23 @@
+<!-- payments/templates/payments/checkout.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Forwarding to Secure Gateway...</title>
+</head>
+<body>
+    <p>Please wait while we establish a secure pipeline to your payment gateway...</p>
+    
+    <form id="jazzcash_form" method="post" action="{{ payload.api_url }}">
+        {% for key, value in payload.items %}
+            {% if key != 'api_url' %}
+                <input type="hidden" name="{{ key }}" value="{{ value }}">
+            {% endif %}
+        {% endfor %}
+    </form>
+
+    <script type="text/javascript">
+        // Automatically posts to JazzCash checkout instantly on load
+        document.getElementById('jazzcash_form').submit();
+    </script>
+</body>
+</html>
